@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitriu Alice Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: o vitrină elegantă și calmă pentru clienți, multă lumină și aer
+   IDEA   monografia unui studio de arhitectură: capitole pe proiecte, planșe mari, note fine
+   PICTURE randările ei pe tot ecranul, apoi glisorul schiță → randare din procesul real
+   COLOUR greige-ul din CV-ul ei, negru cald al monogramei, argint; noaptea, espresso
+   TYPE   Marcellus (seriful evazat al monogramei AM) + Jost
+   LAYOUT hero full-bleed cu numele în colțul de jos; capitole alternate imagine/text; pe telefon: titlu, imagine, text */
+:root{color-scheme:light dark;--bg:light-dark(#e6dfd8,#14110f);--paper:light-dark(#f5f1ed,#1d1916);--ink:light-dark(#1b1714,#eee7e0);--mute:light-dark(#6a6058,#a99d92);--line:light-dark(#cfc5bc,#3a332d);--deep:#15110e;--silver:#c9c2bb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:clamp(26px,2.6vw,34px)}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:500 15px Jost,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #b89d82;outline-offset:3px}
+nav.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);color:#fff;transition:background .3s}
+nav.top.solid{background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(8px)}
+nav.top img{height:30px;width:auto;filter:invert(1)}
+nav.top .links{display:flex;gap:22px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav.top .links a{flex:none;text-decoration:none;font-size:15px;opacity:.85;padding:8px 0}
+nav.top .links a:hover{opacity:1}
+.hero{position:relative;min-height:min(100svh,940px);display:grid;align-items:end;background:var(--deep);color:#fff;overflow:hidden}
+.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 9s linear}
+.hero .slides img.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,.45) 0,rgba(15,12,10,0) 22%,rgba(15,12,10,.25) 45%,rgba(15,12,10,.88) 100%),linear-gradient(90deg,rgba(15,12,10,.55) 0,rgba(15,12,10,0) 60%)}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding:0 max(5vw,16px) clamp(32px,5vw,64px);max-width:1340px;width:100%;margin:0 auto}
+.hero .logo{width:min(420px,78vw);filter:invert(1);margin-bottom:28px}
+.hero h1{font-size:clamp(34px,4.6vw,58px);max-width:15ch}
+.hero p{color:#e6dfd8;font-size:18px;margin:18px 0 26px;max-width:46ch}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.fill{background:#fff;color:#15110e;border-color:#fff}
+.hero .btn:hover{background:#fff;color:#15110e}
+.cap{text-align:right;font-size:14px;color:#d9d1c9}
+.cap b{display:block;font:400 20px Marcellus,serif;color:#fff}
+.dots{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.dots button{width:28px;height:44px;border:0;background:none;cursor:pointer;padding:0;position:relative}
+.dots button::after{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:rgba(255,255,255,.4)}
+.dots button.on::after{background:#fff}
+.facts{background:var(--paper);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px 40px}
+.facts b{display:block;font:400 clamp(30px,3.4vw,42px)/1.1 Marcellus,serif}
+.facts span{color:var(--mute);font-size:15px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.head p{margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:400 15px Jost,sans-serif;cursor:pointer}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proj{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"lead info" "strip strip";gap:clamp(24px,4vw,56px) clamp(24px,4vw,56px);align-items:center;padding-block:clamp(32px,4vw,56px);border-top:1px solid var(--line)}
+.proj:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);grid-template-areas:"info lead" "strip strip"}
+.proj[hidden]{display:none}
+.proj .lead{grid-area:lead}.proj .info{grid-area:info}.proj .strip{grid-area:strip}
+.lead{position:relative;aspect-ratio:16/10;overflow:hidden;cursor:zoom-in;background:var(--paper);border:0;padding:0;width:100%}
+.lead img,.strip img,.brand img,.cmp img{width:100%;height:100%;object-fit:cover}
+.lead img{transition:transform .8s ease}
+.lead:hover img{transform:scale(1.03)}
+.lead .n{position:absolute;left:14px;bottom:12px;font-size:14px;color:#fff;background:rgba(15,12,10,.6);padding:4px 12px;border-radius:999px}
+.meta{color:var(--mute);font-size:15px;margin:10px 0 18px}
+.did{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:6px}
+.did li{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.prize{display:inline-block;font-size:14px;background:var(--ink);color:var(--bg);padding:3px 12px;border-radius:999px;margin-bottom:12px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.strip button{flex:0 0 auto;height:clamp(110px,13vw,160px);aspect-ratio:3/2;border:0;padding:0;cursor:zoom-in;scroll-snap-align:start;overflow:hidden;background:var(--paper)}
+.strip button:hover img{opacity:.82}
+.dark{background:var(--deep);color:#eee7e0;--ink:#eee7e0;--mute:#a99d92;--line:#3a332d;--paper:#1f1a17;--bg:#15110e}
+.process{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.cmp{position:relative;aspect-ratio:3/2;overflow:hidden;user-select:none;touch-action:pan-y;background:#000}
+.cmp img{position:absolute;inset:0}
+.cmp .top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp .bar::after{content:"⟷";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;color:#15110e;display:grid;place-items:center;font-size:20px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lbl{position:absolute;top:14px;font-size:14px;background:rgba(15,12,10,.65);color:#fff;padding:4px 12px;border-radius:999px;pointer-events:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.steps{list-style:none;margin:28px 0 0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);counter-increment:s}
+.steps li::before{content:counter(s);font:400 26px/1 Marcellus,serif;color:var(--silver)}
+.steps b{font-weight:500;display:block}
+.steps span{color:var(--mute);font-size:15px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,48px)}
+.trio button{border:0;padding:0;aspect-ratio:4/3;overflow:hidden;cursor:zoom-in;background:#000;position:relative}
+.trio img{width:100%;height:100%;object-fit:cover}
+.trio span{position:absolute;left:10px;bottom:10px;font-size:14px;color:#fff;background:rgba(15,12,10,.6);padding:3px 10px;border-radius:999px}
+.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.brand{background:var(--paper);display:flex;flex-direction:column}
+.brand .im{aspect-ratio:4/3;overflow:hidden;border:0;padding:0;cursor:zoom-in;background:#222}
+.brand .tx{padding:18px 20px 22px}
+.brand h3{font-size:26px}
+.brand p{color:var(--mute);font-size:15px;margin:6px 0 0}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.svc div{border-top:2px solid var(--ink);padding-top:18px}
+.svc h3{font-size:24px;margin-bottom:10px}
+.svc ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.tools{margin-top:32px;color:var(--mute);font-size:15px}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:end;background:var(--paper)}
+.about .ph{background:url(img/logo-silk.webp) center/cover;aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.about .ph img{width:78%;height:auto}
+.about .txt{padding-bottom:clamp(0px,3vw,40px)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.rows{display:grid;gap:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.row small{display:block;color:var(--mute);font-size:14px}
+.row a,.row span.v{font:400 clamp(20px,2.2vw,26px) Marcellus,serif;text-decoration:none;overflow-wrap:anywhere}
+.row a:hover{text-decoration:underline}
+.copy{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font:400 14px Jost,sans-serif;cursor:pointer}
+footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:24px max(5vw,16px);background:var(--deep);color:#a99d92;font-size:14px;border-top:1px solid #3a332d}
+footer img{height:26px;width:auto;filter:invert(1);opacity:.8}
+dialog{border:0;padding:0;background:rgba(12,10,8,.96);color:#fff;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0}
+dialog::backdrop{background:rgba(12,10,8,.9)}
+dialog .stage{position:absolute;inset:56px 64px 64px;display:grid;place-items:center}
+dialog .stage img{max-width:100%;max-height:100%;object-fit:contain}
+dialog .bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:15px;color:#d9d1c9}
+dialog button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:22px;cursor:pointer}
+dialog .x{top:10px;right:14px}
+dialog .pv{left:10px;top:50%;margin-top:-24px}
+dialog .nx{right:10px;top:50%;margin-top:-24px}
+@media (max-width:900px){.proj,.proj:nth-of-type(even){grid-template-columns:minmax(0,1fr);grid-template-areas:"lead" "info" "strip"}.process,.about,.contact{grid-template-columns:minmax(0,1fr)}.brands{grid-template-columns:repeat(2,minmax(0,1fr))}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.about .ph{max-width:460px}}
+@media (max-width:600px){body{font-size:16px}.hero .in{grid-template-columns:minmax(0,1fr)}.cap{text-align:left}.dots{justify-content:flex-start}.head{grid-template-columns:minmax(0,1fr)}.brands,.svc{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}nav.top .home{display:none}nav.top .links{margin-left:0;gap:18px}dialog .stage{inset:56px 8px 64px}dialog .pv,dialog .nx{top:auto;bottom:8px;margin:0}dialog .pv{left:auto;right:70px}dialog .bar{padding-right:140px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .slides img{transition:opacity .2s;transform:none!important}.lead img{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top" id="nav" aria-label="Meniu">
+  <a class="home" href="#acasa" aria-label="Început"><img src="img/monogram.png" alt="AM"></a>
+  <div class="links"><a href="#proiecte">Proiecte</a><a href="#proces">Proces</a><a href="#branding">Identitate vizuală</a><a href="#servicii">Servicii</a><a href="#despre">Despre mine</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero" id="acasa">
+  <div class="slides" id="slides"></div>
+  <div class="in">
+    <div>
+      <img class="logo" src="img/logo.png" alt="Mitriu Alice">
+      <h1>Design interior și identitate vizuală</h1>
+      <p>Amenajez locuințe și spații comerciale, de la măsurătorile din șantier până la randări 3D fotorealiste și planșele pentru execuție.</p>
+      <div class="acts"><a class="btn fill" href="#proiecte">Vezi proiectele</a><a class="btn" href="#contact">Cere o ofertă</a></div>
+    </div>
+    <div><div class="cap" id="cap" aria-live="polite"></div><div class="dots" id="dots"></div></div>
+  </div>
+</header>
+
+<section class="band facts" aria-label="Pe scurt">
+  <div class="wrap">
+    <div><b>10</b><span>proiecte de amenajare și mobilier</span></div>
+    <div><b>6</b><span>identități vizuale pentru firme</span></div>
+    <div><b>Locul 1</b><span>chioșcul CTP Iași, proiect acceptat</span></div>
+    <div><b>Licență</b><span>Design Ambiental, UAGE Iași</span></div>
+  </div>
+</section>
+
+<section class="band" id="proiecte">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Proiecte de amenajare</h2><p class="lede">Fiecare imagine este o randare realizată de mine în 3ds Max și V-Ray. Apasă pe o imagine ca să o vezi mare.</p></div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrează proiectele"></div>
+    </div>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section class="band dark" id="proces">
+  <div class="wrap">
+    <div class="process">
+      <div>
+        <h2>De la schiță la randare</h2>
+        <p class="lede" style="margin-top:14px">Trage de linia albă: așa arăta Cabana Mihai pe hârtie și așa arată în randarea finală.</p>
+        <div class="cmp" id="cmp" style="--x:50%">
+          <img id="cmpB" alt="">
+          <img class="top" id="cmpA" alt="">
+          <span class="lbl" style="left:14px" id="lblA">Schiță</span><span class="lbl" style="right:14px">Randare</span>
+          <div class="bar"></div>
+          <input type="range" id="cmpR" min="0" max="100" value="50" aria-label="Compară schița cu randarea">
+        </div>
+        <div class="tabs chips" id="cmpTabs"></div>
+      </div>
+      <div>
+        <h3>Cum lucrez</h3>
+        <ol class="steps">
+          <li><div><b>Vizită și măsurători</b><span>Fotografiez încăperile și notez dimensiunile, prizele și instalațiile.</span></div></li>
+          <li><div><b>Planuri tehnice</b><span>Releveu, compartimentare și plan de mobilare în Revit.</span></div></li>
+          <li><div><b>Schițe de mână</b><span>Primele idei, în perspectivă și colorate, ca să alegem împreună direcția.</span></div></li>
+          <li><div><b>Moodboard</b><span>Materiale, culori, corpuri de iluminat și obiecte, puse pe aceeași planșă.</span></div></li>
+          <li><div><b>Randări 3D</b><span>Fiecare cameră, fotorealist, cu lumina de zi și de seară.</span></div></li>
+          <li><div><b>Planșe finale</b><span>Desene și lista de obiecte cu linkuri, gata pentru meseriași.</span></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="trio" id="trio"></div>
+  </div>
+</section>
+
+<section class="band" id="branding">
+  <div class="wrap">
+    <div class="head"><div><h2>Identitate vizuală</h2><p class="lede">Logo, meniuri, cărți de vizită, uniforme și materiale pentru social media.</p></div></div>
+    <div class="brands" id="brands"></div>
+  </div>
+</section>
+
+<section class="band" id="servicii" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="head"><div><h2>Servicii</h2></div></div>
+    <div class="svc">
+      <div><h3>Amenajări interioare</h3><ul><li>Apartamente și case</li><li>Cafenele, restaurante, cabinete</li><li>Plan de mobilare și compartimentare</li><li>Lista de obiecte și materiale</li></ul></div>
+      <div><h3>Randări 3D</h3><ul><li>Imagini fotorealiste pe fiecare cameră</li><li>Variante de culori și materiale</li><li>Lumină de zi și de seară</li><li>Panorame 360°</li></ul></div>
+      <div><h3>Mobilier la comandă</h3><ul><li>Bucătării, dressinguri, biblioteci</li><li>Piese unicat: mese, măsuțe, rafturi</li><li>Desene pentru atelierul de mobilă</li></ul></div>
+      <div><h3>Grafică</h3><ul><li>Logo și identitate vizuală</li><li>Meniuri, flyere, cărți de vizită</li><li>Postări și repere pentru Instagram</li></ul></div>
+    </div>
+    <p class="tools">Lucrez în 3ds Max, V-Ray, Revit, Photoshop, Illustrator și Canva.</p>
+  </div>
+</section>
+
+<section class="band about" id="despre">
+  <div class="ph"><img src="img/alice.webp" alt="Mitriu Alice" loading="lazy"></div>
+  <div class="txt">
+    <h2>Despre mine</h2>
+    <p class="lede" style="margin-top:16px">Mă numesc Alice Mitriu și am absolvit Facultatea de Arte Vizuale și Design a Universității de Arte „George Enescu” din Iași, specializarea Design Ambiental.</p>
+    <p>În facultate am lucrat la proiecte reale cu firme și instituții din Iași: reamenajarea cafenelei Art Caffe, studioul foto al Casei de Cultură a Studenților, chioșcurile CTP, unde proiectul meu a luat locul 1, și mobilierul pentru Nord Arin.</p>
+    <p>Îmi place să pornesc de la cum trăiește omul în spațiu, apoi să caut materialele și lumina potrivite. Sunt comunicativă și organizată și duc fiecare proiect până la ultimul detaliu.</p>
+    <a class="btn fill" href="#contact">Hai să vorbim despre spațiul tău</a>
+  </div>
+</section>
+
+<section class="band dark" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Contact</h2>
+      <p class="lede" style="margin-top:16px">Spune-mi ce spațiu vrei să amenajezi, ce suprafață are și ce stil îți place. Îți răspund cu o propunere și un preț.</p>
+      <a class="btn fill" href="https://wa.me/40793470981" style="background:#eee7e0;color:#15110e;border-color:#eee7e0">Scrie-mi pe WhatsApp</a>
+    </div>
+    <div class="rows">
+      <div class="row"><div><small>Telefon</small><a href="tel:+40793470981">0793 470 981</a></div><button class="copy" data-c="0793470981">Copiază</button></div>
+      <div class="row"><div><small>Email</small><a href="mailto:mitriualice@gmail.com">mitriualice@gmail.com</a></div><button class="copy" data-c="mitriualice@gmail.com">Copiază</button></div>
+      <div class="row"><div><small>Instagram, design interior</small><a href="https://www.instagram.com/mitriu_alice_design/">@mitriu_alice_design</a></div></div>
+      <div class="row"><div><small>Instagram, grafică</small><a href="https://www.instagram.com/mitriu_alice_grafic/">@mitriu_alice_grafic</a></div></div>
+      <div class="row"><div><small>Oraș</small><span class="v">Piatra Neamț</span></div></div>
+    </div>
+  </div>
+</section>
+<footer><img src="img/logo.png" alt="Mitriu Alice"><span>Toate imaginile sunt lucrări proprii.</span></footer>
+
+<dialog id="lb" aria-label="Galerie">
+  <div class="stage"><img id="lbImg" alt=""></div>
+  <div class="bar"><span id="lbCap"></span><span id="lbN"></span></div>
+  <button class="x" id="lbX" aria-label="Închide">✕</button>
+  <button class="pv" id="lbP" aria-label="Imaginea anterioară">‹</button>
+  <button class="nx" id="lbN2" aria-label="Imaginea următoare">›</button>
+</dialog>
+
+<script>
+{
+const P=[
+ {k:'artcaffe',n:10,cat:'com',t:'Art Caffe',m:'Cafenea · Iași · colaborare cu Art Caffe',d:'Piatră naturală stratificată, catifea verde smarald și un copac central cu sute de lumini suspendate. Separeuri rotunjite, bar din lemn cu iluminare ascunsă și grupuri sanitare cu oglinzi arcuite.',did:['Reamenajare interioară','Iluminat','Mobilier','Randări']},
+ {k:'cabana',n:12,cat:'loc',t:'Cabana Mihai',m:'Casă de vacanță · proiect complet',d:'Living cu șemineu încadrat de piatră, sală de jocuri cu biliard și bar, bucătărie cu faianță verde, dormitoare calde din lemn și o baie cu lavoar din piatră. Proiectul a trecut prin toate etapele: planuri, schițe de mână, machetă și randări.',did:['Planuri','Schițe','Machetă','Randări','Teste de lumină']},
+ {k:'casa',n:14,cat:'loc',t:'Casă cu piscină',m:'Locuință și grădină',d:'Living cu tavan curbat și șemineu, bucătărie cu insulă din marmură neagră, cameră de fetiță în nuanțe pudrate și o grădină cu piscină, pergolă și cascadă.',did:['Interior','Grădină și piscină','Camere de copii','Randări de zi și de seară']},
+ {k:'apartament',n:12,cat:'loc',t:'Apartament',m:'Locuință · dormitoare, living, bucătărie, baie',d:'Dormitor cu tăblie capitonată în chevron, living luminos cu tablou abstract, colț de lectură pe balcon, bucătărie compactă și o baie cu perete verde viu.',did:['Amenajare completă','Mobilier','Randări']},
+ {k:'bucatarie',n:8,cat:'loc',t:'Bucătărie cu insulă',m:'Locuință · două variante de design',d:'Două direcții pentru același spațiu: una întunecată, cu lemn, marmură și vitrină de vinuri în insulă, și una luminoasă, cu ceramică albă și blat de onix.',did:['Variante de design','Machetă','Randări 360°']},
+ {k:'dressing',n:4,cat:'loc',t:'Dressing',m:'Locuință · cameră de dressing',d:'Banchetă circulară capitonată, dulapuri cu uși din sticlă fumurie, masă de machiaj cu oglindă luminată și candelabru de cristal.',did:['Mobilier la comandă','Randări']},
+ {k:'studio',n:5,cat:'com',t:'Studio foto CCS Iași',m:'Casa de Cultură a Studenților Iași · colaborare',d:'Reamenajarea studioului de fotografie: platou cu fundal alb, zonă de așteptare cu galerie de fotografii și un birou pentru fotograf.',did:['Reamenajare','Iluminat','Randări']},
+ {k:'ctp',n:6,cat:'con',t:'Chioșc CTP Iași',m:'Compania de Transport Public Iași · concurs',prize:'Locul 1 · proiect acceptat',d:'Chioșc stradal pentru reîncărcarea cardurilor de călătorie. Volumul alb desenează literele companiei, iar interiorul verde găzduiește ghișeul, harta traseelor și biroul operatorului.',did:['Design de produs','Structură metalică','Randări în context']},
+ {k:'mobilier',n:6,cat:'con',t:'Obiecte de mobilier',m:'Nord Arin · concurs',prize:'Locul 3',d:'Masă cu picior sculptural și model aurit, măsuță auxiliară din lemn curbat și masă de conferință cu picioare cilindrice sub blat de sticlă.',did:['Design de produs','Randări']},
+ {k:'facultate',n:6,cat:'com',t:'Spații pentru facultate',m:'Universitate · ateliere și birouri',d:'Atelier cu biblioteci din metal și lemn, birouri în culori vii, o zonă de relaxare și o sală de lucru în echipă.',did:['Amenajare','Mobilier','Randări']}
+];
+const B=[
+ {k:'burguesia',n:4,t:'Burguesia',m:'Food truck · Piatra Neamț. Logo, meniu, panou stradal și colantarea rulotei.'},
+ {k:'bistro',n:3,t:'Bistro Nº 10',m:'Bistro · Piatra Neamț. Logo, meniu și flyere cu cod QR.'},
+ {k:'genesis',n:4,t:'Genesis Smile',m:'Cabinet stomatologic. Logo, uniforme, căni și materiale pentru social media.'},
+ {k:'elbemo',n:4,t:'Elbemo',m:'Amenajări exterioare. Logo, cărți de vizită, îmbrăcăminte și site.'},
+ {k:'dandak',n:2,t:'DanDak',m:'Acoperișuri. Logo și îmbrăcăminte de lucru.',x:['toitures-1']},
+ {k:'dandem',n:4,t:'Dandem și DemFact',m:'Software. Logo, cărți de vizită și broșuri.'}
+];
+const HERO=[['apartament-4','Apartament, living'],['artcaffe-1','Art Caffe, Iași'],['cabana-1','Cabana Mihai, living'],['casa-1','Casă cu piscină, living']];
+const CMP=[['Living','schita-living','cabana-4','Schiță'],['Sala de jocuri','schita-jocuri','cabana-3','Schiță'],['Dormitor','macheta-dormitor','cabana-5','Machetă']];
+const TRIO=[['schita-plan','Plan schițat'],['moodboard','Moodboard'],['macheta-casa','Machetă']];
+const src=f=>'img/'+f+'.webp';
+const imgs=p=>{const a=[];for(let i=1;i<=p.n;i++)a.push(p.k+'-'+i);return a.concat(p.x||[])};
+const $=s=>document.querySelector(s);
+
+let set=[],cur=0;
+const lb=$('#lb');
+const show=()=>{const it=set[cur];$('#lbImg').src=src(it[0]);$('#lbImg').alt=it[1];$('#lbCap').textContent=it[1];$('#lbN').textContent=(cur+1)+' / '+set.length};
+const open=(s,i)=>{set=s;cur=i;show();if(lb.showModal)lb.showModal();else lb.setAttribute('open','')};
+const step=d=>{cur=(cur+d+set.length)%set.length;show()};
+$('#lbX').onclick=()=>lb.close();$('#lbP').onclick=()=>step(-1);$('#lbN2').onclick=()=>step(1);
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('stage'))lb.close()});
+let tx=0;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1)});
+
+const CATS=[['all','Toate'],['loc','Locuințe'],['com','Spații comerciale'],['con','Concursuri și mobilier']];
+$('#chips').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" class="${c[0]==='all'?'on':''}">${c[1]}</button>`).join('');
+$('#list').innerHTML=P.map((p,pi)=>{const a=imgs(p);return `<article class="proj" data-cat="${p.cat}">
+ <button class="lead" data-p="${pi}" data-i="0" aria-label="Deschide galeria ${p.t}"><img src="${src(a[0])}" alt="${p.t}" loading="${pi<1?'eager':'lazy'}"><span class="n">${a.length} imagini</span></button>
+ <div class="info">${p.prize?`<span class="prize">${p.prize}</span>`:''}<h3>${p.t}</h3><div class="meta">${p.m}</div><p>${p.d}</p><ul class="did">${p.did.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="strip">${a.slice(1).map((f,i)=>`<button data-p="${pi}" data-i="${i+1}" aria-label="${p.t}, imaginea ${i+2}"><img src="${src(f)}" alt="" loading="lazy"></button>`).join('')}</div>
+</article>`}).join('');
+const pset=pi=>imgs(P[pi]).map((f,i)=>[f,P[pi].t+' · '+(i+1)]);
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)open(pset(+b.dataset.p),+b.dataset.i)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('#chips').children)x.classList.toggle('on',x===b);const c=b.dataset.c;for(const a of document.querySelectorAll('.proj'))a.hidden=!(c==='all'||a.dataset.cat===c)});
+
+$('#brands').innerHTML=B.map((b,bi)=>`<article class="brand"><button class="im" data-b="${bi}" aria-label="Deschide galeria ${b.t}"><img src="${src(imgs(b)[0])}" alt="${b.t}" loading="lazy"></button><div class="tx"><h3>${b.t}</h3><p>${b.m}</p></div></article>`).join('');
+$('#brands').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;const x=B[+b.dataset.b];open(imgs(x).map((f,i)=>[f,x.t+' · '+(i+1)]),0)});
+
+$('#trio').innerHTML=TRIO.map((t,i)=>`<button data-t="${i}" aria-label="${t[1]}"><img src="${src(t[0])}" alt="${t[1]}" loading="lazy"><span>${t[1]}</span></button>`).join('');
+$('#trio').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(TRIO.map(t=>[t[0],'Cabana Mihai · '+t[1]]),+b.dataset.t)});
+
+const cmp=$('#cmp');
+const setCmp=i=>{const c=CMP[i];$('#cmpA').src=src(c[1]);$('#cmpA').alt=c[3]+' '+c[0];$('#cmpB').src=src(c[2]);$('#cmpB').alt='Randare '+c[0];$('#lblA').textContent=c[3];for(const x of $('#cmpTabs').children)x.classList.toggle('on',+x.dataset.i===i)};
+$('#cmpTabs').innerHTML=CMP.map((c,i)=>`<button data-i="${i}">${c[0]}</button>`).join('');
+$('#cmpTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCmp(+b.dataset.i)});
+$('#cmpR').addEventListener('input',e=>cmp.style.setProperty('--x',e.target.value+'%'));
+setCmp(0);
+
+$('#slides').innerHTML=HERO.map((h,i)=>`<img src="${src(h[0])}" alt="${h[1]}" class="${i===0?'on':''}" ${i?'loading="lazy"':''}>`).join('');
+$('#dots').innerHTML=HERO.map((h,i)=>`<button aria-label="${h[1]}" class="${i===0?'on':''}"></button>`).join('');
+let hi=0;const sl=[...$('#slides').children],dt=[...$('#dots').children];
+const go=i=>{hi=i;sl.forEach((s,j)=>s.classList.toggle('on',j===i));dt.forEach((s,j)=>s.classList.toggle('on',j===i));$('#cap').innerHTML='<b></b>';$('#cap b').textContent=HERO[i][1]};
+go(0);
+let timer=setInterval(()=>go((hi+1)%HERO.length),6500);
+dt.forEach((d,i)=>d.onclick=()=>{clearInterval(timer);go(i)});
+
+for(const b of document.querySelectorAll('.copy'))b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copiat'}catch(e){b.textContent='Selectează manual'}setTimeout(()=>b.textContent='Copiază',1800)};
+
+const nav=$('#nav');const onS=()=>nav.classList.toggle('solid',scrollY>60);addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+</body>
+</html>
