@@ -210,6 +210,7 @@ footer{padding:20px clamp(20px,5vw,72px) 28px;font-size:13px;color:var(--mute)}
             <button type="button" class="btn" id="copyFb">Copiați răspunsurile</button>
           </div>
         </div>
+        <p class="note" id="wait" hidden aria-live="polite"></p>
         <div class="nav">
           <button type="button" class="btn ghost" data-back>← Înapoi</button>
           <button type="submit" class="btn fill" id="send">Trimiteți chestionarul</button>
@@ -521,6 +522,8 @@ $('#f').addEventListener('submit',async e=>{
   for(let i=1;i<=N;i++)if(!validate(i)){show(i);validate(i);return}
   if(!$('#consent').checked){$('#consentBox').classList.add('bad');$('#consentErr').style.display='block';return}
   const b=$('#send');b.disabled=true;b.textContent='Se trimite…';$('#fail').classList.remove('on');
+  const wait=$('#wait');wait.textContent='Se trimite. Poate dura până la un minut, vă rog nu închideți pagina.';wait.hidden=false;
+  const t0=Date.now(),tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);b.textContent=`Se trimite… ${s} s`;if(s===40)wait.textContent='Încă se trimite. Serviciul de email răspunde mai greu, mai durează puțin.'},1000);
   try{
     const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload())});
     const j=await r.json().catch(()=>({}));
@@ -530,11 +533,11 @@ $('#f').addEventListener('submit',async e=>{
     V._sent=1;try{localStorage.removeItem(KEY)}catch(e){}
     show('done');
   }catch(err){
-    $('#failMsg').textContent='';
+    $('#failMsg').textContent=/activat/i.test(err.message||'')?'Formularul încă nu este activat: Mitriu Alice Design trebuie să confirme o singură dată emailul de activare primit de la FormSubmit.':'';
     const body=encodeURIComponent(plain().slice(0,1400));
     $('#mailFb').href=`mailto:${TO}?subject=${encodeURIComponent('Chestionar: '+(V.nume||''))}&body=${body}`;
     $('#fail').classList.add('on');$('#fail').scrollIntoView({behavior:'smooth',block:'center'});
-  }finally{b.disabled=false;b.textContent='Trimiteți chestionarul'}
+  }finally{clearInterval(tick);wait.hidden=true;b.disabled=false;b.textContent='Trimiteți chestionarul'}
 });
 $('#copyFb').onclick=async()=>{try{await navigator.clipboard.writeText(plain());$('#copyFb').textContent='Copiat ✓'}catch(e){$('#copyFb').textContent='Nu s-a putut copia'}};
 $('#print').onclick=()=>{$('#done').classList.add('print');window.print()};
