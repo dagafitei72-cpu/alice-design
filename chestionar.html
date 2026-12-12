@@ -237,7 +237,8 @@ footer{padding:20px clamp(20px,5vw,72px) 28px;font-size:13px;color:var(--mute)}
 
 <script>
 const TO='mitriualice@gmail.com';
-const ENDPOINT='https://formsubmit.co/ajax/'+TO;
+const ENDPOINT='https://api.web3forms.com/submit';
+const ACCESS_KEY='a1b42dc7-300b-4c58-b06f-1e3a410b3be0';
 const KEY='am-chestionar-v2';
 
 const STYLE=[
@@ -493,10 +494,12 @@ function plain(){
 }
 function payload(){
   const o={
-   _subject:`Chestionar nou: ${V.nume||''}${V.tip?' · '+V.tip:''}${V.adresa?' · '+V.adresa:V.oras?' · '+V.oras:''}`,
-   _template:'table',_captcha:'false',
+   access_key:ACCESS_KEY,
+   from_name:'Chestionar Mitriu Alice Design',
+   subject:`Chestionar nou: ${V.nume||''}${V.tip?' · '+V.tip:''}${V.adresa?' · '+V.adresa:V.oras?' · '+V.oras:''}`,
+   replyto:(V.email||'').trim(),
    email:(V.email||'').trim(),
-   _honey:$('input[name=_honey]').value
+   botcheck:$('input[name=_honey]').value
   };
   STEPS.forEach((s,i)=>s.f.forEach(f=>{if(f.id==='email')return;if(has(V[f.id])&&!(f.show&&!f.show(V)))o[`${i+1}. ${f.grp||s.t} · ${f.l}`]=fmt(f,V[f.id])}));
   o['Trimis la']=new Date().toLocaleString('ro-RO');
@@ -522,7 +525,7 @@ $('#f').addEventListener('submit',async e=>{
   for(let i=1;i<=N;i++)if(!validate(i)){show(i);validate(i);return}
   if(!$('#consent').checked){$('#consentBox').classList.add('bad');$('#consentErr').style.display='block';return}
   const b=$('#send');b.disabled=true;b.textContent='Se trimite…';$('#fail').classList.remove('on');
-  const wait=$('#wait');wait.textContent='Se trimite. Poate dura până la un minut, vă rog nu închideți pagina.';wait.hidden=false;
+  const wait=$('#wait');wait.textContent='Se trimite, vă rog nu închideți pagina.';wait.hidden=false;
   const t0=Date.now(),tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);b.textContent=`Se trimite… ${s} s`;if(s===40)wait.textContent='Încă se trimite. Serviciul de email răspunde mai greu, mai durează puțin.'},1000);
   try{
     const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload())});
@@ -533,7 +536,7 @@ $('#f').addEventListener('submit',async e=>{
     V._sent=1;try{localStorage.removeItem(KEY)}catch(e){}
     show('done');
   }catch(err){
-    $('#failMsg').textContent=/activat/i.test(err.message||'')?'Formularul încă nu este activat: Mitriu Alice Design trebuie să confirme o singură dată emailul de activare primit de la FormSubmit.':'';
+    $('#failMsg').textContent='';
     const body=encodeURIComponent(plain().slice(0,1400));
     $('#mailFb').href=`mailto:${TO}?subject=${encodeURIComponent('Chestionar: '+(V.nume||''))}&body=${body}`;
     $('#fail').classList.add('on');$('#fail').scrollIntoView({behavior:'smooth',block:'center'});
