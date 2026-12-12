@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chestionar pentru proiectul tău · Mitriu Alice Design</title>
-<meta name="description" content="Spune-mi despre spațiul tău în câteva minute. Primesc răspunsurile și revin cu o propunere și o ofertă.">
+<title>Chestionar pentru proiectul dumneavoastră · Mitriu Alice Design</title>
+<meta name="description" content="Spuneți-mi despre spațiul dumneavoastră. Primesc răspunsurile și revin cu o propunere și o ofertă.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -125,6 +125,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .done{text-align:left}
 .done .mark{width:64px;height:64px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:28px;margin-bottom:24px}
 .done .acts{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.gh{padding-top:22px;margin-top:4px;border-top:1px solid var(--line)}.gh h3{font-size:clamp(24px,2.6vw,30px)}.gh .hint{margin-top:4px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 footer{padding:20px clamp(20px,5vw,72px) 28px;font-size:13px;color:var(--mute)}
 
@@ -165,7 +166,7 @@ footer{padding:20px clamp(20px,5vw,72px) 28px;font-size:13px;color:var(--mute)}
     <div class="in">
       <div class="brand"><img src="img/logo.png" alt="Mitriu Alice"><a href="./">← Portofoliu</a></div>
       <div>
-        <div class="title">Chestionar pentru proiectul tău</div>
+        <div class="title">Chestionar pentru proiectul dumneavoastră</div>
         <ol class="map" id="map"></ol>
         <div class="cap" id="cap"></div>
       </div>
@@ -182,36 +183,36 @@ footer{padding:20px clamp(20px,5vw,72px) 28px;font-size:13px;color:var(--mute)}
 
       <section class="step intro on" data-i="0">
         <div class="kick">Mitriu Alice Design</div>
-        <h2>Hai să cunoaștem spațiul tău</h2>
-        <p class="sub">Răspunsurile mă ajută să înțeleg cum trăiești, ce îți place și ce îți dorești. Așa pot veni de la prima discuție cu o propunere potrivită și o ofertă corectă.</p>
+        <h2>Să cunoaștem spațiul dumneavoastră</h2>
+        <p class="sub">Răspunsurile mă ajută să înțeleg cum trăiți, ce vă place și ce vă doriți. Așa pot veni de la prima discuție cu o propunere potrivită și o ofertă corectă.</p>
         <ul>
-          <li><b>7</b><span><strong>Pași scurți, cam 6–8 minute</strong>Despre tine, spațiu, cine locuiește acolo, stil, buget și termene.</span></li>
-          <li><b>✓</b><span><strong>Se salvează pe măsură ce scrii</strong>Poți închide pagina și continua mai târziu de pe același telefon sau calculator.</span></li>
-          <li><b>*</b><span><strong>Doar câteva întrebări sunt obligatorii</strong>Restul sunt opționale. Cu cât scrii mai mult, cu atât propunerea e mai potrivită.</span></li>
+          <li><b id="nSteps">9</b><span><strong>Pași scurți, cam 10–15 minute</strong>Spațiul, stilul, funcționalitatea, fiecare încăpere, bugetul și termenele.</span></li>
+          <li><b>✓</b><span><strong>Se salvează pe măsură ce scrieți</strong>Puteți închide pagina și continua mai târziu de pe același telefon sau calculator.</span></li>
+          <li><b>*</b><span><strong>Doar câteva întrebări sunt obligatorii</strong>Restul sunt opționale. Cu cât scrieți mai mult, cu atât propunerea este mai potrivită.</span></li>
         </ul>
-        <div class="nav" style="border:0;padding:0"><span></span><button type="button" class="btn fill" id="start">Începe chestionarul →</button></div>
+        <div class="nav" style="border:0;padding:0"><span></span><button type="button" class="btn fill" id="start">Începeți chestionarul →</button></div>
       </section>
 
       <div id="steps"></div>
 
       <section class="step" data-i="review" id="review">
         <div class="kick" id="revKick"></div>
-        <h2>Verifică răspunsurile</h2>
-        <p class="sub">Uită-te o dată peste ele. Poți modifica orice secțiune înainte să trimiți.</p>
+        <h2>Verificați răspunsurile</h2>
+        <p class="sub">Uitați-vă o dată peste ele. Puteți modifica orice secțiune înainte de trimitere.</p>
         <div class="sum" id="sum"></div>
-        <label class="consent" id="consentBox"><input type="checkbox" id="consent"><span>Sunt de acord ca datele din acest chestionar să fie trimise prin email către Mitriu Alice Design și folosite doar pentru a-mi pregăti o propunere și o ofertă. <span class="req">*</span></span></label>
-        <div class="err" id="consentErr" style="color:var(--err);font-size:14px;margin-top:6px;display:none">Bifează acordul ca să poți trimite.</div>
+        <label class="consent" id="consentBox"><input type="checkbox" id="consent"><span>Sunt de acord ca datele din acest chestionar să fie trimise prin email către Mitriu Alice Design și folosite doar pentru pregătirea unei propuneri și a unei oferte. <span class="req">*</span></span></label>
+        <div class="err" id="consentErr" style="color:var(--err);font-size:14px;margin-top:6px;display:none">Bifați acordul pentru a putea trimite.</div>
         <div class="fail" id="fail">
           <p><b>Chestionarul nu a putut fi trimis.</b> <span id="failMsg"></span></p>
-          <p>Răspunsurile tale sunt salvate. Încearcă din nou peste un minut sau trimite-le direct:</p>
+          <p>Răspunsurile sunt salvate. Încercați din nou peste un minut sau trimiteți-le direct:</p>
           <div class="acts">
-            <a class="btn" id="mailFb" href="#">Trimite pe email</a>
-            <button type="button" class="btn" id="copyFb">Copiază răspunsurile</button>
+            <a class="btn" id="mailFb" href="#">Trimiteți pe email</a>
+            <button type="button" class="btn" id="copyFb">Copiați răspunsurile</button>
           </div>
         </div>
         <div class="nav">
           <button type="button" class="btn ghost" data-back>← Înapoi</button>
-          <button type="submit" class="btn fill" id="send">Trimite chestionarul</button>
+          <button type="submit" class="btn fill" id="send">Trimiteți chestionarul</button>
         </div>
       </section>
 
@@ -219,9 +220,9 @@ footer{padding:20px clamp(20px,5vw,72px) 28px;font-size:13px;color:var(--mute)}
         <div class="mark">✓</div>
         <div class="kick">Trimis</div>
         <h2 id="doneTitle">Mulțumesc!</h2>
-        <p class="sub">Am primit răspunsurile tale și revin cât de curând cu întrebări, o propunere și o ofertă. Dacă ai planuri, cote sau poze cu spațiul, mi le poți trimite pe WhatsApp sau pe email.</p>
+        <p class="sub">Am primit răspunsurile și revin cât de curând cu o propunere și o ofertă. Planurile, cotele, fotografiile cu spațiul, cu obiectele pe care le păstrați sau cu interioarele care v-au plăcut mi le puteți trimite pe WhatsApp sau pe email.</p>
         <div class="acts">
-          <a class="btn fill" href="https://wa.me/40793470981">Trimite poze pe WhatsApp</a>
+          <a class="btn fill" href="https://wa.me/40793470981">Trimiteți fotografii pe WhatsApp</a>
           <a class="btn" href="mailto:mitriualice@gmail.com">mitriualice@gmail.com</a>
           <button type="button" class="btn" id="print">Salvează o copie (PDF)</button>
         </div>
@@ -236,86 +237,142 @@ footer{padding:20px clamp(20px,5vw,72px) 28px;font-size:13px;color:var(--mute)}
 <script>
 const TO='mitriualice@gmail.com';
 const ENDPOINT='https://formsubmit.co/ajax/'+TO;
-const KEY='am-chestionar-v1';
+const KEY='am-chestionar-v2';
 
 const STYLE=[
- ['Modern minimalist','Linii curate, puține obiecte, totul la locul lui',['#f3f1ee','#d9d6d1','#8f8a84','#1e1d1b']],
- ['Scandinav','Lumină, lemn deschis, textile moi',['#f7f4ef','#e3d7c5','#b9a184','#6e7b74']],
- ['Japandi','Calm, natural, lemn și in, culori stinse',['#efe8dd','#cbbba3','#8a7660','#3b3631']],
- ['Contemporan elegant','Materiale nobile, lumină caldă, detalii aurii',['#ece6df','#b9a58e','#2f2a27','#b48a4f']],
- ['Clasic / neoclasic','Ornamente, simetrie, mulaje și capitonaje',['#f4efe6','#d8c8ae','#8b6f4e','#3e2f24']],
- ['Industrial','Beton, cărămidă, metal negru, lemn brut',['#c9c5bf','#8d877f','#5a4636','#1f1f1f']],
- ['Rustic / cabană','Lemn masiv, piatră, căldură de munte',['#e8dccb','#a67d58','#6b4a32','#3c4a3a']],
- ['Boho','Plante, rattan, texturi și culori calde',['#f1e4d3','#d39b6f','#a5603d','#6f7d58']],
- ['Mediteranean','Alb, albastru, teracotă, arcade',['#f7f5f0','#e0c3a0','#c96f4a','#2f5d8a']],
- ['Art deco','Geometrie, catifea, alamă, contraste',['#1d2b2a','#2e4d47','#c59b55','#e9dcc6']],
- ['Nu știu încă','Mă las ghidat(ă)',['#ddd','#bbb','#999','#777']]
+ ['Modern','Linii curate, contraste clare',['#f2f0ed','#cfcac4','#6d6862','#1c1b1a']],
+ ['Minimalist','Puține obiecte, mult spațiu liber',['#f7f6f4','#e6e3df','#bdb8b1','#8a857f']],
+ ['Contemporan','Actual, cald, forme moi',['#ece6df','#b9a58e','#5b524b','#2a2624']],
+ ['Scandinavian','Lumină, lemn deschis, textile moi',['#f7f4ef','#e3d7c5','#b9a184','#6e7b74']],
+ ['Japandi','Calm, lemn și in, culori stinse',['#efe8dd','#cbbba3','#8a7660','#3b3631']],
+ ['Industrial','Beton, cărămidă, metal negru',['#c9c5bf','#8d877f','#5a4636','#1f1f1f']],
+ ['Clasic','Ornamente, simetrie, mulaje',['#f4efe6','#d8c8ae','#8b6f4e','#3e2f24']],
+ ['Luxury','Marmură, alamă, catifea',['#1f1b19','#3d3430','#b48a4f','#e9dfd2']],
+ ['Organic / Natural','Materiale naturale, forme organice',['#ede4d6','#c4a98a','#7d8a63','#4f3f31']]
 ];
-const PALETTE=[
- ['Neutre calde',['#efe7dc','#d6c6b2','#a98f74']],
- ['Alb și luminos',['#ffffff','#f1efeb','#dedbd5']],
- ['Tonuri închise',['#3a3532','#24211f','#121110']],
- ['Pământii, naturale',['#c9a27e','#8c6a4a','#5d6b4b']],
- ['Culori vii',['#d8553a','#2f6fb0','#e2b13c']],
- ['Pasteluri',['#e8c9cf','#c8d9cf','#cfd4e8']]
-];
+const ROOM=k=>v=>{const s=[].concat(v.spatii||[]);return s.includes('Toată locuința')||[].concat(k).some(x=>s.includes(x))};
+const NOROOM=v=>!['Living','Bucătărie','Dormitor matrimonial','Cameră copii','Baie','Hol / intrare'].some(k=>ROOM(k)(v));
+const g=(grp,key,arr)=>arr.map(f=>Object.assign(f,{grp,show:f.show||ROOM(key)}));
+const DA=['Da','Nu','Nu știu încă'];
 
 const STEPS=[
- {t:'Despre tine',img:'apartament-4',cap:'Apartament, living',sub:'Ca să știu cum să te contactez și cum preferi să vorbim.',f:[
+ {t:'Despre dumneavoastră',img:'apartament-4',cap:'Apartament, living',sub:'Ca să știu cum vă pot contacta și cum preferați să discutăm.',f:[
   {id:'nume',l:'Nume și prenume',type:'text',req:1,ac:'name',w:'half'},
   {id:'telefon',l:'Telefon',type:'tel',req:1,ac:'tel',w:'half',ph:'07xx xxx xxx'},
   {id:'email',l:'Email',type:'email',req:1,ac:'email',w:'half'},
-  {id:'oras',l:'Localitatea în care locuiești',type:'text',ac:'address-level2',w:'half'},
-  {id:'contact',l:'Cum preferi să te contactez?',type:'check',opts:['WhatsApp','Telefon','Email']},
-  {id:'sursa',l:'Cum ai aflat de mine?',type:'radio',opts:['Instagram','Recomandare','Google','Facebook','Altfel']}
+  {id:'oras',l:'Localitatea în care locuiți',type:'text',ac:'address-level2',w:'half'},
+  {id:'contact',l:'Cum preferați să vă contactez?',type:'check',opts:['WhatsApp','Telefon','Email']},
+  {id:'sursa',l:'Cum ați aflat de mine?',type:'radio',opts:['Instagram','Recomandare','Google','Facebook','Altfel']}
  ]},
- {t:'Proprietatea',img:'casa-1',cap:'Casă cu piscină, living',sub:'Spune-mi câte ceva despre locul pe care îl amenajăm.',f:[
+ {t:'Proprietatea',img:'casa-1',cap:'Casă cu piscină, living',sub:'Câteva informații despre spațiul pe care îl amenajăm.',f:[
   {id:'tip',l:'Ce tip de spațiu este?',type:'radio',req:1,cards:1,opts:[['Apartament',''],['Casă',''],['Vilă / duplex',''],['Birou',''],['Spațiu comercial','Magazin, showroom, salon'],['HoReCa','Cafenea, restaurant, bar'],['Cabinet','Medical, stomatologic, beauty'],['Altceva','']]},
-  {id:'situatie',l:'În ce stadiu este?',type:'radio',req:1,cards:1,opts:[['Construcție nouă','La roșu sau la gri'],['Renovare','Spațiu locuit, de refăcut'],['Mobilare și decor','Finisajele rămân'],['Nu știu încă','Vreau să mă sfătuiesc']]},
+  {id:'situatie',l:'În ce stadiu este?',type:'radio',req:1,cards:1,opts:[['Construcție nouă','La roșu sau la gri'],['Renovare','Spațiu locuit, de refăcut'],['Mobilare și decor','Finisajele rămân'],['Nu știu încă','Aș vrea un sfat']]},
   {id:'suprafata',l:'Suprafața aproximativă (m²)',type:'number',w:'half',ph:'ex. 85'},
   {id:'camere',l:'Număr de camere',type:'number',w:'half',ph:'ex. 3'},
   {id:'niveluri',l:'Etaj / niveluri',type:'text',w:'half',ph:'ex. etaj 2 din 4, sau P+1+M'},
-  {id:'proprietar',l:'Spațiul este',type:'radio',w:'half',opts:['Al meu','Închiriat','În curs de cumpărare']},
-  {id:'adresa',l:'Unde se află? (localitate, cartier)',type:'text',hint:'Adresa exactă nu e necesară acum.'},
-  {id:'stare',l:'Cum arată acum și ce te deranjează cel mai mult?',type:'textarea',ph:'ex. bucătăria e întunecată, nu am loc de depozitare, holul e îngust…'}
+  {id:'proprietar',l:'Spațiul este',type:'radio',w:'half',opts:['Proprietate personală','Închiriat','În curs de cumpărare']},
+  {id:'adresa',l:'Unde se află? (localitate, cartier)',type:'text',hint:'Adresa exactă nu este necesară acum.'}
  ]},
- {t:'Spațiile',img:'bucatarie-1',cap:'Bucătărie',sub:'Alege toate spațiile pe care vrei să le gândim împreună.',f:[
-  {id:'spatii',l:'Ce vrei să amenajăm?',type:'check',req:1,opts:['Toată locuința','Living','Bucătărie','Dining','Dormitor matrimonial','Cameră copii','Cameră oaspeți','Baie','Baie de serviciu / WC','Dressing','Birou acasă','Hol / intrare','Spălătorie','Terasă / balcon','Spațiu comercial întreg']},
-  {id:'prioritate',l:'Care e cel mai important spațiu pentru tine și de ce?',type:'textarea'},
-  {id:'pereti',l:'Se pot muta pereți sau instalații?',type:'radio',opts:['Da, sunt deschis(ă)','Doar mici modificări','Nu','Nu știu']}
+ {t:'Spațiile',img:'bucatarie-1',cap:'Bucătărie',sub:'Alegeți toate spațiile pe care doriți să le amenajăm. La pasul „Pe fiecare încăpere” vă întreb doar despre cele bifate aici.',f:[
+  {id:'spatii',l:'Ce doriți să amenajăm?',type:'check',req:1,opts:['Toată locuința','Living','Bucătărie','Dining','Dormitor matrimonial','Cameră copii','Cameră oaspeți','Baie','Baie de serviciu / WC','Dressing','Birou acasă','Hol / intrare','Spălătorie','Terasă / balcon','Spațiu comercial întreg']},
+  {id:'prioritate',l:'Care este cel mai important spațiu pentru dumneavoastră și de ce?',type:'textarea'},
+  {id:'pereti',l:'Se pot muta pereți sau instalații?',type:'radio',opts:['Da','Doar mici modificări','Nu','Nu știu']}
  ]},
  {t:'Cine locuiește aici',img:'apartament-2',cap:'Apartament',sub:'Un spațiu bun pornește de la oamenii care îl folosesc în fiecare zi.',f:[
   {id:'adulti',l:'Adulți',type:'stepper',w:'half',min:0,def:2},
   {id:'copii',l:'Copii',type:'stepper',w:'half',min:0,def:0},
   {id:'varste',l:'Vârstele copiilor',type:'text',ph:'ex. 4 și 9 ani',show:v=>+v.copii>0},
   {id:'animale',l:'Animale de companie',type:'check',opts:['Nu avem','Câine','Pisică','Altele']},
-  {id:'acasa',l:'Lucrează cineva de acasă?',type:'radio',opts:['Da, zilnic','Uneori','Nu']},
-  {id:'nevoi',l:'Nevoi speciale',type:'textarea',ph:'ex. o persoană în vârstă, mobilitate redusă, alergii, siguranță pentru copii…'}
+  {id:'nevoi',l:'Nevoi speciale',type:'textarea',ph:'ex. o persoană în vârstă, mobilitate redusă, alergii, siguranța copiilor…'}
  ]},
- {t:'Stilul de viață',img:'artcaffe-1',cap:'Art Caffe, Iași',sub:'Cum folosești casa îmi spune ce trebuie să încapă și unde.',f:[
-  {id:'gatit',l:'Cât de des gătești?',type:'radio',opts:['Rar','De câteva ori pe săptămână','Zilnic','Sunt pasionat(ă) de gătit']},
-  {id:'musafiri',l:'Primești musafiri?',type:'radio',opts:['Rar','Lunar','Des, ne place să avem oameni acasă']},
-  {id:'depozitare',l:'De câtă depozitare ai nevoie?',type:'radio',opts:['Puțină','Medie','Multă: haine, încălțăminte, obiecte']},
-  {id:'dotari',l:'Ce îți dorești să ai?',type:'check',opts:['TV mare / home cinema','Șemineu','Electrocasnice încorporate','Insulă în bucătărie','Cadă','Duș walk-in','Smart home','Colț de lectură','Spațiu pentru sport','Bar / colț de cafea','Iluminat ambiental']},
-  {id:'hobby',l:'Hobby-uri sau obiceiuri care contează',type:'textarea',ph:'ex. citesc mult, cânt la pian, colecționez vinuri, am multe plante…'}
+ {t:'Stilul și atmosfera dorită',img:'moodboard',cap:'Moodboard',sub:'Nu trebuie să cunoașteți denumirile. Alegeți ce vă atrage, iar eu traduc în materiale, culori și lumină.',f:[
+  {id:'b1',l:'Cum ați descrie locuința ideală în 3 cuvinte?',type:'text',ph:'ex. luminoasă, caldă, aerisită'},
+  {id:'stil',l:'Ce stil de design vă atrage cel mai mult?',type:'check',cards:1,opts:STYLE.map(s=>[s[0],s[1],s[2]])},
+  {id:'b3',l:'Preferințe estetice',type:'radio',opts:['Spații luminoase','Culori mai închise','Combinație între cele două']},
+  {id:'b4',l:'Ce culori vă plac?',type:'text'},
+  {id:'b5',l:'Există culori pe care nu le-ați accepta?',type:'text'},
+  {id:'materiale',l:'Ce materiale preferați?',type:'check',opts:['Lemn natural','Piatră','Marmură','Metal','Sticlă','Alte materiale']},
+  {id:'b6alt',l:'Ce alte materiale?',type:'text',show:v=>[].concat(v.materiale||[]).includes('Alte materiale')},
+  {id:'b7',l:'Preferințe decorative',type:'radio',opts:['Spații simple, minimaliste','Spații cu detalii decorative','Combinație între cele două']},
+  {id:'b8',l:'Ce atmosferă vă doriți?',type:'check',opts:['Elegantă','Confortabilă','Sofisticată','Practică','Caldă și primitoare']},
+  {id:'b9',l:'Există interioare pe care le-ați văzut și care v-au impresionat?',type:'textarea',hint:'Dacă da, îmi puteți trimite fotografii pe WhatsApp sau email, ori puneți mai jos un link.'},
+  {id:'inspiratie',l:'Link către inspirație (Pinterest, Instagram, site)',type:'url',ph:'https://'},
+  {id:'b10',l:'Ce nu v-ar plăcea sub nicio formă să regăsiți în locuință?',type:'textarea'}
  ]},
- {t:'Stil și gusturi',img:'moodboard',cap:'Moodboard',sub:'Nu trebuie să știi denumiri. Alege ce te atrage, iar eu traduc în materiale și culori.',f:[
-  {id:'stil',l:'Ce stiluri îți plac? (maxim 3)',type:'check',cards:1,max:3,opts:STYLE.map(s=>[s[0],s[1],s[2]])},
-  {id:'culori',l:'Ce culori te reprezintă?',type:'check',cards:1,opts:PALETTE.map(p=>[p[0],'',p[1]])},
-  {id:'materiale',l:'Materiale preferate',type:'check',opts:['Lemn natural','Piatră / marmură','Beton aparent','Metal negru','Alamă / auriu','Sticlă','Catifea','In și bumbac','Rattan / împletituri','Ceramică / teracotă']},
-  {id:'place',l:'Ce îți place să vezi într-o casă?',type:'textarea'},
-  {id:'nuplace',l:'Ce nu-ți place deloc?',type:'textarea'},
-  {id:'inspiratie',l:'Link de inspirație (Pinterest, Instagram, site)',type:'url',ph:'https://'},
-  {id:'pastrez',l:'Păstrezi mobilier sau obiecte existente?',type:'radio',opts:['Nu, pornim de la zero','Câteva piese','O mare parte']},
-  {id:'piese',l:'Ce piese păstrezi?',type:'text',ph:'ex. canapeaua, tabloul din living, biblioteca bunicii',show:v=>v.pastrez&&v.pastrez!=='Nu, pornim de la zero'}
+ {t:'Funcționalitatea spațiului',img:'apartament-6',cap:'Apartament',sub:'Cum trăiți în fiecare zi îmi spune ce trebuie să încapă și unde.',f:[
+  {id:'c1',l:'Cum vă desfășurați activitatea într-o zi obișnuită?',type:'textarea'},
+  {id:'c2',l:'Care sunt obiceiurile familiei?',type:'check',opts:['Petreceți mai mult timp în living','Petreceți mai mult timp în bucătărie','Gătiți frecvent','Obișnuiți să primiți musafiri','Aveți nevoie de un spațiu pentru lucrul de acasă','Aveți nevoie de spații suplimentare de depozitare','Aveți nevoie de un spațiu dedicat hobby-urilor']},
+  {id:'c3',l:'Ce tip de depozitare preferați?',type:'check',opts:['Dressing separat','Dulapuri încorporate','Mobilier multifuncțional','Spații de depozitare ascunse']},
+  {id:'c4',l:'Aveți obiecte personale pe care doriți să le integrați în amenajare?',type:'textarea',hint:'Dacă da, îmi puteți trimite fotografii cu obiectele respective, inclusiv electronice sau tot ce păstrați din locuința actuală.'},
+  {id:'c5',l:'Există probleme de funcționalitate în locuința actuală pe care doriți să le evitați în noul spațiu?',type:'textarea'}
  ]},
- {t:'Servicii, buget, termene',img:'schita-plan',cap:'Plan schițat, Cabana Mihai',sub:'Ultimul pas. Bugetul mă ajută să propun soluții realiste, nu e un angajament.',f:[
-  {id:'servicii',l:'Ce servicii te interesează?',type:'check',req:1,cards:1,opts:[['Consultanță','Vizită și sfaturi la fața locului'],['Plan de mobilare','Compartimentare și amplasare'],['Proiect 3D','Randări fotorealiste pe camere'],['Proiect complet','Planșe de execuție și liste de materiale'],['Mobilier la comandă','Bucătărie, dressing, piese unicat'],['Urmărire șantier','Achiziții și coordonare echipe'],['Identitate vizuală','Pentru afaceri: logo, meniu, firmă']]},
-  {id:'buget',l:'Bugetul total estimat (lucrări + mobilier)',type:'radio',opts:['Sub 5.000 €','5.000 – 10.000 €','10.000 – 25.000 €','25.000 – 50.000 €','Peste 50.000 €','Încă nu știu']},
-  {id:'start',l:'Când vrei să începem?',type:'radio',opts:['Cât mai repede','În 1–3 luni','În 3–6 luni','Mai târziu']},
-  {id:'final',l:'Până când ar trebui să fie gata?',type:'date',w:'half'},
-  {id:'docs',l:'Ce ai deja?',type:'check',opts:['Planuri / cote','Poze cu spațiul','Proiect de arhitectură','Nimic deocamdată']},
-  {id:'fisiere',l:'Link către fișiere (Google Drive, WeTransfer…)',type:'url',ph:'https://',hint:'Sau mi le trimiți pe WhatsApp după ce trimiți chestionarul.'},
+ {t:'Pe fiecare încăpere',img:'cabana-1',cap:'Cabana Mihai, living',sub:'Întrebări pentru fiecare cameră bifată la pasul „Spațiile”.',f:[
+  {id:'none',l:'Nu ați bifat încă o cameră din listă',type:'h',hint:'Puteți trece mai departe sau vă puteți întoarce la pasul „Spațiile”.',show:NOROOM},
+  ...g('Living','Living',[
+   {id:'hLiving',l:'Living',type:'h'},
+   {id:'d1tv',l:'Ce dimensiune are televizorul?',type:'text',w:'half',ph:'ex. 65″ sau nu avem TV'},
+   {id:'d1can',l:'Canapea fixă sau extensibilă?',type:'radio',w:'half',opts:['Fixă','Extensibilă','Nu știu încă']},
+   {id:'d1dep',l:'Aveți nevoie de bibliotecă, vitrină sau spații de depozitare?',type:'check',opts:['Bibliotecă','Vitrină','Spații de depozitare','Nu']},
+   {id:'d1din',l:'Doriți zonă de dining?',type:'radio',w:'half',opts:DA},
+   {id:'d1acc',l:'Preferați un perete accent?',type:'radio',w:'half',opts:DA},
+   {id:'d1il',l:'Aveți nevoie de iluminat ambiental?',type:'radio',opts:DA}
+  ]),
+  ...g('Bucătărie','Bucătărie',[
+   {id:'hBuc',l:'Bucătărie',type:'h'},
+   {id:'d2el',l:'Ce electrocasnice trebuie integrate?',type:'check',opts:['Frigider','Cuptor','Plită','Hotă','Mașină de spălat vase','Cuptor cu microunde','Espressor','Altele']},
+   {id:'d2elalt',l:'Alte electrocasnice',type:'text',show:v=>ROOM('Bucătărie')(v)&&[].concat(v.d2el||[]).includes('Altele')},
+   {id:'d2fr',l:'Ce preferințe aveți pentru fronturi și blat?',type:'textarea',ph:'ex. fronturi mate albe, blat din piatră, mânere ascunse…'},
+   {id:'d2dep',l:'Aveți nevoie de spații suplimentare pentru depozitare?',type:'radio',opts:DA}
+  ]),
+  ...g('Dormitor matrimonial','Dormitor matrimonial',[
+   {id:'hDorm',l:'Dormitor matrimonial',type:'h'},
+   {id:'d3pat',l:'Ce dimensiune doriți pentru pat?',type:'radio',opts:['140 × 200','160 × 200','180 × 200','200 × 200','Nu știu încă']},
+   {id:'d3atm',l:'Ce atmosferă doriți?',type:'text',ph:'ex. liniștită, hotel de lux, caldă…'},
+   {id:'d3tv',l:'Doriți televizor în dormitor?',type:'radio',opts:DA}
+  ]),
+  ...g('Camerele copiilor','Cameră copii',[
+   {id:'hCopii',l:'Camerele copiilor',type:'h'},
+   {id:'d4varsta',l:'Pentru ce vârstă este destinată fiecare cameră?',type:'text',w:'half'},
+   {id:'d4cati',l:'Câți copii vor ocupa fiecare cameră?',type:'text',w:'half'},
+   {id:'d4adapt',l:'Doriți mobilier adaptabil pe măsură ce copiii cresc?',type:'radio',opts:DA},
+   {id:'d4dep',l:'Ce spații de depozitare sunt necesare?',type:'text',ph:'ex. jucării, haine, cărți…'},
+   {id:'d4joaca',l:'Este nevoie de zonă de joacă?',type:'radio',w:'half',opts:['Da','Nu']},
+   {id:'d4stud',l:'Este nevoie de zonă de studiu?',type:'radio',w:'half',opts:['Da','Nu']},
+   {id:'d4pat',l:'Paturile vor fi individuale, supraetajate sau extensibile?',type:'check',opts:['Individuale','Supraetajate','Extensibile','Nu știu încă']},
+   {id:'d4des',l:'Doriți un design diferit pentru fiecare cameră sau unul unitar?',type:'radio',opts:['Diferit pentru fiecare cameră','Unitar','Nu știu încă']}
+  ]),
+  ...g('Baie','Baie',[
+   {id:'hBaie',l:'Baie',type:'h'},
+   {id:'d5lav',l:'Lavoar simplu sau dublu?',type:'radio',w:'half',opts:['Simplu','Dublu','Nu știu încă']},
+   {id:'d5mob',l:'Mobilier suspendat sau pe pardoseală?',type:'radio',w:'half',opts:['Suspendat','Pe pardoseală','Nu știu încă']},
+   {id:'d5masina',l:'Doriți ca mașina de spălat și uscătorul să fie integrate în baie?',type:'radio',opts:DA},
+   {id:'d5fin',l:'Ce finisaje preferați?',type:'text',ph:'ex. marmură albă, gresie mare, accente negre…'},
+   {id:'d5dep',l:'Aveți nevoie de spații suplimentare pentru depozitare?',type:'radio',opts:DA}
+  ]),
+  ...g('Hol și spații de depozitare','Hol / intrare',[
+   {id:'hHol',l:'Hol și spații de depozitare',type:'h'},
+   {id:'d6pant',l:'Aveți nevoie de pantofar generos?',type:'radio',w:'half',opts:['Da','Nu']},
+   {id:'d6dulap',l:'Dulap pentru haine și accesorii?',type:'radio',w:'half',opts:['Da','Nu']},
+   {id:'d6og',l:'Doriți oglindă mare?',type:'radio',opts:['Da','Nu']}
+  ])
+ ]},
+ {t:'Bugetul și investiția',img:'casa-3',cap:'Casă cu piscină',sub:'Bugetul mă ajută să propun soluții realiste. Nu este un angajament.',f:[
+  {id:'e1',l:'Care este bugetul total disponibil pentru amenajare?',type:'text',ph:'ex. 30.000 €'},
+  {id:'e2',l:'Bugetul include:',type:'check',opts:['Mobilier','Electrocasnice','Decorațiuni','Finisaje și materiale de construcție','Manoperă','Iluminat']},
+  {id:'e3',l:'Există o sumă maximă peste care nu doriți să treceți?',type:'text'},
+  {id:'e4',l:'Sunteți dispuși să investiți mai mult în anumite elemente?',type:'textarea',ph:'ex. canapea, bucătărie, iluminat…'},
+  {id:'e5',l:'Unde preferați să economisiți?',type:'textarea'},
+  {id:'e6',l:'Ce tip de mobilier preferați?',type:'radio',opts:['Mobilier realizat la comandă','Mobilier de serie','Combinație între cele două']},
+  {id:'e7',l:'Aveți deja achiziții făcute?',type:'textarea'}
+ ]},
+ {t:'Aspecte tehnice și termene',img:'schita-plan',cap:'Plan schițat, Cabana Mihai',sub:'Ultimul pas.',f:[
+  {id:'f1',l:'Pozițiile prizelor și ale întrerupătoarelor pot fi modificate după planul arhitectului?',type:'radio',opts:DA},
+  {id:'f2',l:'Încălzirea va fi în pardoseală sau prin calorifere?',type:'radio',opts:['În pardoseală','Calorifere','Ambele','Nu știu încă']},
+  {id:'f3',l:'Doriți aer condiționat?',type:'radio',opts:DA},
+  {id:'g1',l:'Când doriți să fie finalizat proiectul?',type:'text',w:'half',ph:'ex. martie 2027'},
+  {id:'g2',l:'Cât de des doriți să primiți actualizări?',type:'radio',opts:['Săptămânal','O dată la două săptămâni','Lunar','La fiecare etapă importantă']},
+  {id:'docs',l:'Ce aveți deja?',type:'check',opts:['Planuri / cote','Poze cu spațiul','Proiect de arhitectură','Nimic deocamdată']},
+  {id:'fisiere',l:'Link către fișiere (Google Drive, WeTransfer…)',type:'url',ph:'https://',hint:'Sau mi le trimiteți pe WhatsApp după ce trimiteți chestionarul.'},
   {id:'altele',l:'Altceva ce ar trebui să știu?',type:'textarea'}
  ]}
 ];
@@ -332,6 +389,7 @@ function optHtml(f,o,i){
   return `<label class="opt"><input type="${t}" name="${f.id}" value="${esc(val)}"><span>${inner}</span></label>`;
 }
 function fieldHtml(f){
+  if(f.type==='h')return `<div class="fld gh" data-f="${f.id}"><h3>${esc(f.l)}</h3>${f.hint?`<span class="hint">${esc(f.hint)}</span>`:''}</div>`;
   const star=f.req?' <span class="req">*</span>':'';
   const id='q_'+f.id;
   let ctl;
@@ -345,9 +403,9 @@ function fieldHtml(f){
 $('#steps').innerHTML=STEPS.map((s,i)=>`<section class="step" data-i="${i+1}">
  <div class="kick">Pasul ${i+1} din ${STEPS.length}</div><h2>${esc(s.t)}</h2><p class="sub">${esc(s.sub)}</p>
  <div class="grid">${s.f.map(fieldHtml).join('')}</div>
- <div class="nav"><button type="button" class="btn ghost" data-back>← Înapoi</button><button type="button" class="btn fill" data-next>${i===STEPS.length-1?'Vezi rezumatul →':'Continuă →'}</button></div>
+ <div class="nav"><button type="button" class="btn ghost" data-back>← Înapoi</button><button type="button" class="btn fill" data-next>${i===STEPS.length-1?'Vedeți rezumatul →':'Continuați →'}</button></div>
 </section>`).join('');
-$('#revKick').textContent='Pasul final';
+$('#revKick').textContent='Pasul final';$('#nSteps').textContent=STEPS.length;
 
 const IMGS=['casa-2',...STEPS.map(s=>s.img),'cabana-1','apartament-1'];
 const CAPS=['Casă cu piscină',...STEPS.map(s=>s.cap),'Cabana Mihai, living','Apartament'];
@@ -357,6 +415,7 @@ $('#map').innerHTML=STEPS.map((s,i)=>`<li><button type="button" data-go="${i+1}"
 const ALL=STEPS.flatMap(s=>s.f);
 function fill(){
   for(const f of ALL){
+    if(f.type==='h')continue;
     const v=V[f.id];
     if(f.type==='stepper'){const n=v==null?f.def:v;V[f.id]=n;$('#q_'+f.id+'o').textContent=n;continue}
     if(v==null)continue;
@@ -369,7 +428,7 @@ function read(el){
   const f=ALL.find(x=>x.id===el.name);if(!f)return;
   if(f.type==='check'){
     let arr=$$(`input[name="${f.id}"]:checked`).map(x=>x.value);
-    if(f.max&&arr.length>f.max){el.checked=false;arr=arr.filter(x=>x!==el.value);flash(f,`Alege cel mult ${f.max}.`)}
+    if(f.max&&arr.length>f.max){el.checked=false;arr=arr.filter(x=>x!==el.value);flash(f,`Alegeți cel mult ${f.max}.`)}
     if(f.id==='animale'&&el.checked){if(el.value==='Nu avem'){for(const x of $$('input[name=animale]'))if(x!==el)x.checked=false;arr=['Nu avem']}else{const n=$('input[name=animale][value="Nu avem"]');if(n.checked){n.checked=false;arr=arr.filter(x=>x!=='Nu avem')}}}
     V[f.id]=arr;
   }else V[f.id]=el.value;
@@ -384,9 +443,10 @@ function has(v){return Array.isArray(v)?v.length>0:v!=null&&String(v).trim()!=='
 function validate(i){
   const s=STEPS[i-1];if(!s)return true;let first=null;
   for(const f of s.f){
+    if(f.type==='h')continue;
     const box=$(`[data-f="${f.id}"]`);if(box.hidden)continue;
     let msg='';const v=V[f.id];
-    if(f.req&&!has(v))msg=f.type==='check'?'Alege cel puțin o variantă.':f.type==='radio'?'Alege o variantă.':'Completează acest câmp.';
+    if(f.req&&!has(v))msg=f.type==='check'?'Alegeți cel puțin o variantă.':f.type==='radio'?'Alegeți o variantă.':'Completați acest câmp.';
     else if(f.type==='email'&&has(v)&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()))msg='Adresa de email nu pare corectă.';
     else if(f.type==='tel'&&has(v)&&String(v).replace(/\D/g,'').length<9)msg='Numărul de telefon pare incomplet.';
     else if(f.type==='url'&&has(v)&&!/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(v.trim()))msg='Linkul nu pare corect.';
@@ -420,13 +480,13 @@ function show(i){
 function fmt(f,v){if(f.type==='date'&&v){const d=new Date(v);return isNaN(d)?v:d.toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'})}return Array.isArray(v)?v.join(', '):String(v)}
 function summary(edit){
   return STEPS.map((s,i)=>{
-    const rows=s.f.filter(f=>has(V[f.id])&&!(f.show&&!f.show(V))).map(f=>`<dt>${esc(f.l)}</dt><dd>${esc(fmt(f,V[f.id]))}</dd>`).join('');
+    const rows=s.f.filter(f=>has(V[f.id])&&!(f.show&&!f.show(V))).map(f=>`<dt>${f.grp?esc(f.grp)+' · ':''}${esc(f.l)}</dt><dd>${esc(fmt(f,V[f.id]))}</dd>`).join('');
     return `<section><header><h3>${String(i+1).padStart(2,'0')} · ${esc(s.t)}</h3>${edit?`<button type="button" data-go="${i+1}">Modifică</button>`:''}</header>${rows?`<dl>${rows}</dl>`:'<p class="none">Nimic completat.</p>'}</section>`;
   }).join('');
 }
 function plain(){
   return STEPS.map((s,i)=>{
-    const rows=s.f.filter(f=>has(V[f.id])&&!(f.show&&!f.show(V))).map(f=>`${f.l}: ${fmt(f,V[f.id])}`);
+    const rows=s.f.filter(f=>has(V[f.id])&&!(f.show&&!f.show(V))).map(f=>`${f.grp?f.grp+' · ':''}${f.l}: ${fmt(f,V[f.id])}`);
     return `${i+1}. ${s.t.toUpperCase()}\n${rows.join('\n')||'—'}`;
   }).join('\n\n');
 }
@@ -437,7 +497,7 @@ function payload(){
    email:(V.email||'').trim(),
    _honey:$('input[name=_honey]').value
   };
-  STEPS.forEach((s,i)=>s.f.forEach(f=>{if(f.id==='email')return;if(has(V[f.id])&&!(f.show&&!f.show(V)))o[`${i+1}. ${s.t} · ${f.l}`]=fmt(f,V[f.id])}));
+  STEPS.forEach((s,i)=>s.f.forEach(f=>{if(f.id==='email')return;if(has(V[f.id])&&!(f.show&&!f.show(V)))o[`${i+1}. ${f.grp||s.t} · ${f.l}`]=fmt(f,V[f.id])}));
   o['Trimis la']=new Date().toLocaleString('ro-RO');
   return o;
 }
@@ -452,7 +512,7 @@ document.addEventListener('click',e=>{
   else if(t.dataset.go){const g=+t.dataset.go;if(g<=seen||g<=cur)show(g)}
 });
 $('#start').onclick=()=>show(seen>0&&seen<=N+1?Math.min(seen,N+1):1);
-if(seen>0&&!V._sent)$('#start').textContent='Continuă de unde ai rămas →';
+if(seen>0&&!V._sent)$('#start').textContent='Continuați de unde ați rămas →';
 $('#f').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')&&!e.target.matches('[type=checkbox],[type=radio]')){e.preventDefault();const b=e.target.closest('.step')?.querySelector('[data-next]');if(b)b.click()}});
 $('#consent').onchange=()=>{$('#consentBox').classList.remove('bad');$('#consentErr').style.display='none'};
 
@@ -474,7 +534,7 @@ $('#f').addEventListener('submit',async e=>{
     const body=encodeURIComponent(plain().slice(0,1400));
     $('#mailFb').href=`mailto:${TO}?subject=${encodeURIComponent('Chestionar: '+(V.nume||''))}&body=${body}`;
     $('#fail').classList.add('on');$('#fail').scrollIntoView({behavior:'smooth',block:'center'});
-  }finally{b.disabled=false;b.textContent='Trimite chestionarul'}
+  }finally{b.disabled=false;b.textContent='Trimiteți chestionarul'}
 });
 $('#copyFb').onclick=async()=>{try{await navigator.clipboard.writeText(plain());$('#copyFb').textContent='Copiat ✓'}catch(e){$('#copyFb').textContent='Nu s-a putut copia'}};
 $('#print').onclick=()=>{$('#done').classList.add('print');window.print()};
